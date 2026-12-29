@@ -1,0 +1,333 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.container{
+    /* width: 100%; */
+    min-height: 100vh;
+    display: flex;
+    background: #F3F4F6;
+}
+/* .gauche{
+    width: 230px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #2563EB, #1E3A8A);
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    padding: 15px;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+} */
+
+.gauche{
+    width: 230px;
+    background: linear-gradient(180deg, #2563EB, #1E3A8A);
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    padding: 15px;
+
+    position: fixed;   /* 🔥 IMPORTANT */
+    top: 0;
+    left: 0;
+    bottom: 0;         /* 🔥 prend toute la hauteur */
+    
+    overflow-y: auto;  /* scroll si contenu long */
+}
+
+.droite{
+    flex: 1;
+    padding: 20px;
+    margin-left: 230px; /* 🔥 laisse place au sidebar */
+    padding: 20px;
+    width: calc(100% - 230px);
+}
+
+.desc{
+    margin-top: 20px;
+    color: white;
+    font-size: 20px;
+    padding: 10px;
+}
+
+a{
+    text-decoration: none;
+    color: white;
+}
+
+.lien{
+    padding: 10px;
+    margin-top: 10px;
+    background-color: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.lien:hover{
+    background-color: rgba(255,255,255,0.3);
+    border-left: 4px solid white;
+}
+
+.icones{
+    color: white;
+    margin-right: 8px;
+}
+
+.haut{
+    height: 60px;
+    background-color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    border-radius: 10px;
+}
+
+/* .tete{
+    margin-left: 5px;
+    font-family: 'Poppins',sans-serif;
+    font-size: 15px; 
+    padding: 5px; 
+} */
+
+.search{
+    width: 300px;
+    height: 35px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    padding-left: 10px;
+}
+
+.ajout{
+    width: 230px;
+    padding: 10px;
+    margin-top: 10px;
+    background-color: #1E3A8A;
+    border-radius: 8px;
+    margin-left: 78%;
+    transition: 0.3s;
+}
+.ajout:hover{
+    background-color: black;
+    color: #F3F4F6;
+    border: 1px solid white;
+}
+
+.card.full{
+    width: 95%;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th{
+    background: #f4f6f9;
+    padding: 12px;
+    text-align: left;
+}
+
+td{
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+tr:hover{
+    background: #f9fafb;
+}
+
+.voir{
+    width: 150px;
+    padding: 10px;
+    background-color: green;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.voir:hover{
+    background-color: black;
+    color: #F3F4F6;
+}
+
+.delete{
+    width: 150px;
+    padding: 10px;
+    background-color: red;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.delete:hover{
+    background-color: black;
+    color: #F3F4F6;
+}
+
+.menu-toggle{
+    display: none;
+}
+
+@media (max-width: 830px){
+    .menu-toggle{
+        display: block;
+        margin-right: 10px;
+    }
+    
+}
+
+
+@media (max-width: 830px){
+
+  .gauche{
+        left: -250px;
+        transition: 0.3s;
+    }
+
+    .gauche.active{
+        left: 0;
+    }
+
+    .droite{
+        margin-left: 0;
+        width: 100%;
+    }
+
+}
+
+/* =========================
+   TABLEAU RESPONSIVE MOBILE
+   STRUCTURE :
+   ID : 12
+   Nom : Fall
+   Téléphone : 771234567
+   Voir   Modifier   Supprimer
+   ========================= */
+@media (max-width: 830px){
+
+    /* Cache l'entête desktop */
+    table th{
+        display: none;
+    }
+
+    table,
+    tbody,
+    tr,
+    td{
+        display: block;
+        width: 100%;
+    }
+
+    /* Chaque ligne = carte */
+    tr{
+        background: white;
+        margin-bottom: 20px;
+        border-radius: 12px;
+        border: 1px solid #ddd;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        padding: 10px;
+    }
+
+    /* Chaque donnée sur sa propre ligne */
+    td{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 10px;
+        border-bottom: 1px solid #eee;
+        font-size: 14px;
+        word-break: break-word;
+    }
+
+    td:last-child{
+        border-bottom: none;
+    }
+
+    /* Label à gauche */
+    td::before{
+        content: attr(data-label) " :";
+        font-weight: bold;
+        color: #1E3A8A;
+        min-width: 110px;
+        text-align: left;
+    }
+
+    /* Zone boutons */
+    td[data-label="Action"]{
+        display: block;
+        padding-top: 15px;
+        border-bottom: none;
+    }
+
+    td[data-label="Action"]::before{
+        display: none;
+    }
+
+    /* Boutons alignés horizontalement */
+    td[data-label="Action"] .actions{
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    td[data-label="Action"] .btn{
+        flex: 1;
+        min-width: 85px;
+        text-align: center;
+        padding: 10px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: bold;
+        color: white;
+    }
+
+    /* Couleurs */
+    .btn{
+        margin: 5px;
+    }
+
+    /* Hover */
+    .btn:hover{
+        opacity: 0.9;
+        transform: scale(1.02);
+    }
+
+    /* Statuts */
+    .en_cours,
+    .cloture,
+    .annule{
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+    }
+
+    /* Container */
+    .card.full{ 
+        overflow-x: hidden;
+        padding: 10px;
+    }
+}
+
+@media (max-width: 830px){
+    .petit{
+        flex-direction: column;
+    }
+
+        .ajout{
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+    margin-left: auto;
+}
+
+
+}

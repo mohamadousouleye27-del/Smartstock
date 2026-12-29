@@ -1,0 +1,43 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+form{
+    border: 1px solid white;
+    width: 38%;
+    margin: auto;
+    margin-top: 50px;
+    text-align: center;
+    border-radius: 8px;
+    background: #F3F4F6;
+    box-shadow: 0 0 4px;
+    font-family: 'Poppins',sans-serif;
+}
+hr{
+    background-color: #1E3A8A;
+}
+input{
+    width: 90%;
+    padding: 6px;
+    margin-top: 3px; 
+    font-family: 'Open Sans',sans-serif;
+}
+
+button{ 
+    width: 90%;
+    padding: 5px;
+    background-color: #2563EB;
+    border: 1px solid #2563EB;
+    border-radius: 8px;
+    color: white;
+    font-family: 'Open Sans',sans-serif;
+    transition: 0.3s;
+}
+
+button:hover{
+    background-color: black;
+    color: white;
+}

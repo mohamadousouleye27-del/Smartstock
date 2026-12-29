@@ -1,0 +1,78 @@
+body{
+    font-family: 'Segoe UI';
+    background: #f4f6f9;
+    padding: 30px;
+}
+
+.container{
+    width: 80%;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+h2{
+    color: #1E3A8A;
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th{
+    background: #f4f6f9;
+    padding: 10px;
+}
+
+td{
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+tr:hover{
+    background: #f9fafb;
+}
+
+.total{
+    text-align: right;
+    margin-top: 20px;
+    color: green;
+}
+
+/* STATUT */
+.en_cours{
+    background: orange;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+.cloture{
+    background: green;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+.annule{
+    background: red;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+a{
+    text-decoration: none;
+    background: #1E3A8A;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+a:hover{
+    background: black;
+}

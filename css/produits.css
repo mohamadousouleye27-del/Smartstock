@@ -1,0 +1,288 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.container{
+    /* width: 100%; */
+    min-height: 100vh; /* ✅ important */
+    display: flex;
+    background: #F3F4F6;
+}
+
+.gauche{
+    width: 230px;
+    background: linear-gradient(180deg, #2563EB, #1E3A8A);
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    padding: 15px;
+
+    position: fixed;   /* 🔥 IMPORTANT */
+    top: 0;
+    left: 0;
+    bottom: 0;         /* 🔥 prend toute la hauteur */
+    
+    overflow-y: auto;  /* scroll si contenu long */
+}
+
+.droite{
+    flex: 1;
+    padding: 20px;
+    margin-left: 230px; /* 🔥 laisse place au sidebar */
+    padding: 20px;
+    width: calc(100% - 230px);
+}
+
+.desc{
+    margin-top: 20px;
+    color: white;
+    font-size: 20px;
+    padding: 10px;
+}
+
+a{
+    text-decoration: none;
+    color: white;
+}
+
+.lien{
+    padding: 10px;
+    margin-top: 10px;
+    background-color: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.lien:hover{
+    background-color: rgba(255,255,255,0.3);
+    border-left: 4px solid white;
+}
+
+.icones{
+    color: white;
+    margin-right: 8px;
+}
+
+.haut{
+    height: 60px;
+    background-color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    border-radius: 10px;
+}
+
+.search{
+    width: 300px;
+    height: 35px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    padding-left: 10px;
+}
+
+.ajout{
+    width: 150px;
+    padding: 10px;
+    margin-top: 10px;
+    background-color: #1E3A8A;
+    border-radius: 8px;
+    margin-left: 85%;
+    transition: 0.3s;
+}
+.ajout:hover{
+    background-color: black;
+    color: #F3F4F6;
+    border: 1px solid white;
+}
+
+
+/* GRID */
+.grid-produits{
+    width: 100%;
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+/* CARD */
+.produit-card{
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: 0.3s;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.produit-card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* IMAGE PRODUIT */
+.produit-image{
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.produit-image.placeholder{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #E5E7EB;
+    color: #9CA3AF;
+    font-size: 50px;
+}
+
+/* TITRE */
+.produit-card h3{
+    margin-bottom: 10px;
+    color: #1E3A8A;
+}
+
+/* TEXTE */
+.categorie{
+    color: gray;
+    font-size: 13px;
+}
+
+.prix{
+    font-size: 18px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.stock{
+    font-size: 14px;
+}
+
+/* BADGES */
+.badge{
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.badge.ok{
+    background: #2ecc71;
+    color: white;
+}
+
+.badge.danger{
+    background: #e74c3c;
+    color: white;
+}
+
+/* ACTIONS */
+.actions{
+    margin-top: auto; /* 🔥 magie ici */
+    display: flex;
+    gap: 10px;
+}
+
+/* BOUTONS */
+.btn{
+    flex: 1;
+    text-align: center;
+    padding: 8px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: white;
+    font-size: 13px;
+}
+
+.edit{
+    background: #3498db;
+}
+
+.delete{
+    background: #e74c3c;
+}
+
+.menu-toggle{
+    display: none;
+}
+
+@media (max-width: 830px){
+    .menu-toggle{
+        display: block;
+        margin-right: 10px;
+    }
+    
+}
+
+@media (max-width: 830px){
+
+  .gauche{
+        left: -250px;
+        transition: 0.3s;
+    }
+
+    .gauche.active{
+        left: 0;
+    }
+
+    .droite{
+        margin-left: 0;
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 830px){
+
+    table, thead, tbody, th, td, tr{
+        display: block;
+    }
+
+    th{
+        display: none;
+    }
+
+    tr{
+        margin-bottom: 15px;
+        background: white;
+        padding: 10px;
+        border-radius: 10px;
+    }
+
+    td{
+        display: flex;
+        justify-content: space-between;
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+    }
+
+    td::before{
+        content: attr(data-label);
+        font-weight: bold;
+        color: #555;
+    }
+}
+
+@media (max-width: 830px){
+    .petit{
+        flex-direction: column;
+    }
+
+        .ajout{
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+    margin-left: auto;
+}
+
+
+}
